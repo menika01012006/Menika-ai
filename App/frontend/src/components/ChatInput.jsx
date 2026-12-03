@@ -1,0 +1,25 @@
+import { useState } from "react"
+
+const ChatInput = ({ setMessages }) => {
+    const [message, setMessage] = useState("");
+    function handlesend() {
+        console.log(message);
+        setMessages(function (prevMessages) {
+            return [...prevMessages, message];
+        });
+        setMessage("");
+    }
+    return (
+        <div className="w-full max-w-3xl mx-auto flex items-center gap-2 border rounded-xl p-2 mb-6 shadow-sm">
+            <input className="flex-1 outline-none bg-transparent p-2" value={message}
+                onChange={function (e) {
+                    setMessage(e.target.value);
+                }}
+                placeholder="Message Menika AI..."
+            />
+            <button className="bg-blue-500 text-white rounded-lg px-4 py-2 hover:bg-blue-600" onClick={handlesend}>send</button>
+
+        </div>
+    );
+}
+export default ChatInput;
