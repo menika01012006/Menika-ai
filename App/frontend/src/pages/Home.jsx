@@ -42,12 +42,19 @@ const Home = () => {
         setActiveChatId(newChat.id);
         setMessages([]);
     }
+    function handleSelectChat(id){
+        const SelectedChat=conversations.find(function(chat){
+            return chat.id===id;
+        });
+        setActiveChatId(id);
+        setMessages(SelectedChat.messages);
+    }
     console.log(conversations);
     return (
         <>
             <div className="flex w-full h-screen overflow-hidden">
                 <Sidebar setMessages={setMessages} handleNewChat={handleNewChat} conversations={conversations}
-                />
+                handleSelectChat={handleSelectChat}/>
                 <ChatWindow messages={messages} setMessages={setMessages} setConversations={setConversations}
                     activeChatId={activeChatId} />
             </div>
