@@ -1,7 +1,8 @@
 import { useState } from "react";
 import ChatInput from "./ChatInput";
 import Message from "./Message";
-function ChatWindow({messages,setMessages}) {
+function ChatWindow({messages,setMessages ,setConversations,
+    activeChatId}) {
     //const [messages, setMessages] = useState([]);
     const [isTyping, setIsTyping] = useState(false);
     return (
@@ -29,6 +30,8 @@ function ChatWindow({messages,setMessages}) {
                 <ChatInput
                     setMessages={setMessages}
                     setIsTyping={setIsTyping}
+                    setConversations={setConversations}
+    activeChatId={activeChatId}
                 />
             </div>
         </div>

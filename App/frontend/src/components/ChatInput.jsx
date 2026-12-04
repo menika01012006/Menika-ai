@@ -1,11 +1,24 @@
 import { useState } from "react"
 
-const ChatInput = ({ setMessages, setIsTyping }) => {
+const ChatInput = ({ setMessages, setIsTyping, setConversations,
+    activeChatId }) => {
     const [message, setMessage] = useState("");
     function handlesend() {
         if (message.trim() === "") {
             return;
         }
+        setConversations(function (prevConversations) {
+            return prevConversations.map(function (chat) {
+                if (chat.id === activeChatId && chat.title === "New Chat") {
+                    return {
+                        ...chat,
+                        title: message.trim().slice(0, 30)
+                    };
+                }
+
+                return chat;
+            });
+        });
         console.log(message);
 
         setMessages(function (prevMessages) {
