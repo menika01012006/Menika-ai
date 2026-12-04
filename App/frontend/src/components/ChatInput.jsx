@@ -1,13 +1,30 @@
 import { useState } from "react"
 
-const ChatInput = ({ setMessages }) => {
+const ChatInput = ({ setMessages, setIsTyping }) => {
     const [message, setMessage] = useState("");
     function handlesend() {
+        if (message.trim() === "") {
+            return;
+        }
         console.log(message);
+
         setMessages(function (prevMessages) {
-            return [...prevMessages, message];
+            return [...prevMessages, { text: message, sender: "user" }
+
+            ];
         });
+        setIsTyping(true);
+        setTimeout(function () {
+            setMessages(function (prevMessages) {
+                return [...prevMessages, {
+                    text: "Hello! How can I help you?",
+                    sender: "ai"
+                }];
+            });
+            setIsTyping(false);
+        }, 2000);
         setMessage("");
+
     }
     return (
         <div className="w-full max-w-3xl mx-auto flex items-center gap-2 border rounded-xl p-2 mb-6 shadow-sm">
@@ -15,9 +32,14 @@ const ChatInput = ({ setMessages }) => {
                 onChange={function (e) {
                     setMessage(e.target.value);
                 }}
+                onKeyDown={function (e) {
+                    if (e.key === "Enter") {
+                        handlesend();
+                    }
+                }}
                 placeholder="Message Menika AI..."
             />
-            <button className="bg-blue-500 text-white rounded-lg px-4 py-2 hover:bg-blue-600" onClick={handlesend}>send</button>
+            <button className="bg-blue-500 text-white rounded-lg px-4 py-2 hover:bg-blue-600" disabled={message.trim() === ""} onClick={handlesend}>send</button>
 
         </div>
     );
